@@ -1,0 +1,213 @@
+/* ============================================================================
+   SilentApex Design System — Semantic Theme Tokens
+   Brand Identity: Electric Purple (#9B5CFF), Soft Violet (#C9A7FF), White (#FFFFFF)
+   ============================================================================ */
+
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core Surfaces */
+  --sa-bg: #0f0717;
+  --sa-surface: #1b1028;
+  --sa-surface-elevated: #241536;
+  --sa-surface-alt: rgba(201, 167, 255, 0.08);
+  --sa-surface-hover: rgba(155, 92, 255, 0.16);
+  --sa-header-bg: rgba(15, 7, 23, 0.92);
+
+  /* Typography Colors */
+  --sa-text: #ffffff;
+  --sa-text-muted: #d6cbe5;
+  --sa-accent: #9b5cff;
+  --sa-accent-soft: #c9a7ff;
+  --sa-accent-text: #c9a7ff;
+  --sa-accent-bg: rgba(155, 92, 255, 0.18);
+
+  /* Borders */
+  --sa-border: rgba(201, 167, 255, 0.22);
+  --sa-border-strong: rgba(201, 167, 255, 0.48);
+
+  /* Buttons */
+  --sa-btn-primary-bg: #7c3aed;
+  --sa-btn-primary-bg-hover: #9b5cff;
+  --sa-btn-primary-text: #ffffff;
+  --sa-btn-primary-border: #c9a7ff;
+
+  --sa-btn-secondary-bg: rgba(201, 167, 255, 0.1);
+  --sa-btn-secondary-bg-hover: rgba(155, 92, 255, 0.24);
+  --sa-btn-secondary-text: #ffffff;
+  --sa-btn-secondary-border: rgba(201, 167, 255, 0.34);
+
+  --sa-icon-btn-bg: rgba(201, 167, 255, 0.08);
+  --sa-icon-btn-bg-hover: rgba(155, 92, 255, 0.26);
+  --sa-icon-btn-text: #ffffff;
+  --sa-icon-btn-border: rgba(201, 167, 255, 0.24);
+
+  /* Status Badges (WCAG AA Verified on Dark Surface #1B1028) */
+  --sa-status-open-bg: rgba(16, 185, 129, 0.18);
+  --sa-status-open-text: #6ee7b7;
+  --sa-status-open-border: rgba(110, 231, 183, 0.42);
+
+  --sa-status-full-bg: rgba(201, 167, 255, 0.12);
+  --sa-status-full-text: #d6cbe5;
+  --sa-status-full-border: rgba(201, 167, 255, 0.28);
+
+  /* Trophy & Arcade Semantic Accents */
+  --sa-trophy-bg: rgba(251, 191, 36, 0.14);
+  --sa-trophy-text: #fcd34d;
+  --sa-trophy-border: rgba(252, 211, 77, 0.42);
+
+  --sa-arcade-pac-bg: rgba(251, 191, 36, 0.16);
+  --sa-arcade-pac-bg-hover: rgba(251, 191, 36, 0.28);
+  --sa-arcade-pac-text: #fde68a;
+  --sa-arcade-pac-border: rgba(252, 211, 77, 0.46);
+
+  --sa-arcade-px-bg: rgba(155, 92, 255, 0.22);
+  --sa-arcade-px-bg-hover: rgba(155, 92, 255, 0.36);
+  --sa-arcade-px-text: #ffffff;
+  --sa-arcade-px-border: rgba(201, 167, 255, 0.52);
+
+  /* Emblem Orb, Avatar Frames & Overlays */
+  --sa-orb-bg: #ffffff;
+  --sa-orb-border: rgba(201, 167, 255, 0.85);
+  --sa-orb-ring-1: #9b5cff;
+  --sa-orb-ring-2: #c9a7ff;
+  --sa-avatar-bg: #2a1740;
+
+  --sa-modal-backdrop: rgba(8, 3, 14, 0.8);
+  --sa-toast-bg: #241536;
+  --sa-toast-text: #ffffff;
+  --sa-toast-border: #c9a7ff;
+
+  /* Focus, Gradients & Shadows */
+  --sa-focus-ring: #c9a7ff;
+  --sa-selection-bg: #9b5cff;
+  --sa-selection-text: #ffffff;
+  --sa-dot-idle: rgba(201, 167, 255, 0.3);
+  --sa-dot-active: #9b5cff;
+
+  --sa-brand-apex-gradient: linear-gradient(135deg, #ffffff 0%, #c9a7ff 52%, #9b5cff 100%);
+  --sa-progress-gradient: linear-gradient(90deg, #9b5cff 0%, #c9a7ff 100%);
+  --sa-games-banner-bg: linear-gradient(
+    135deg,
+    rgba(155, 92, 255, 0.22) 0%,
+    rgba(27, 16, 40, 0.96) 55%,
+    rgba(201, 167, 255, 0.16) 100%
+  );
+  --sa-games-banner-border: rgba(201, 167, 255, 0.48);
+  --sa-ambient-glow-1: rgba(155, 92, 255, 0.2);
+  --sa-ambient-glow-2: rgba(201, 167, 255, 0.1);
+  --sa-shadow-card: 0 16px 36px -14px rgba(4, 1, 10, 0.72);
+  --sa-shadow-hover: 0 20px 44px -12px rgba(155, 92, 255, 0.32);
+  --sa-shadow-orb: 0 0 56px rgba(155, 92, 255, 0.42), 0 16px 36px rgba(5, 1, 12, 0.65);
+
+  /* Typography & Layout Scales */
+  --sa-font-body: "Cairo", system-ui, -apple-system, sans-serif;
+  --sa-font-display: "Orbitron", "Cairo", sans-serif;
+  --sa-radius-sm: 10px;
+  --sa-radius-md: 16px;
+  --sa-radius-lg: 24px;
+  --sa-radius-pill: 999px;
+  --sa-touch-min: 44px;
+  --sa-container-max: 1200px;
+  --sa-transition-fast: 180ms ease;
+  --sa-transition-theme: 260ms ease;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core Surfaces */
+  --sa-bg: #ffffff;
+  --sa-surface: #f7f3fc;
+  --sa-surface-elevated: #ffffff;
+  --sa-surface-alt: #efe7fa;
+  --sa-surface-hover: #e5d7f7;
+  --sa-header-bg: rgba(255, 255, 255, 0.94);
+
+  /* Typography Colors */
+  --sa-text: #1e0e2f;
+  --sa-text-muted: #523b6b;
+  --sa-accent: #9b5cff;
+  --sa-accent-soft: #c9a7ff;
+  --sa-accent-text: #682577;
+  --sa-accent-bg: rgba(155, 92, 255, 0.14);
+
+  /* Borders */
+  --sa-border: rgba(104, 37, 119, 0.2);
+  --sa-border-strong: rgba(104, 37, 119, 0.44);
+
+  /* Buttons (High-Contrast WCAG AA Verified on Light Surface) */
+  --sa-btn-primary-bg: #6d28d9;
+  --sa-btn-primary-bg-hover: #5b21b6;
+  --sa-btn-primary-text: #ffffff;
+  --sa-btn-primary-border: #682577;
+
+  --sa-btn-secondary-bg: #ffffff;
+  --sa-btn-secondary-bg-hover: #efe7fa;
+  --sa-btn-secondary-text: #1e0e2f;
+  --sa-btn-secondary-border: rgba(104, 37, 119, 0.3);
+
+  --sa-icon-btn-bg: #f7f3fc;
+  --sa-icon-btn-bg-hover: #e5d7f7;
+  --sa-icon-btn-text: #1e0e2f;
+  --sa-icon-btn-border: rgba(104, 37, 119, 0.24);
+
+  /* Status Badges (WCAG AA Verified on Light Surface #F7F3FC) */
+  --sa-status-open-bg: #e6f9f1;
+  --sa-status-open-text: #065f46;
+  --sa-status-open-border: rgba(6, 95, 70, 0.34);
+
+  --sa-status-full-bg: #efe7fa;
+  --sa-status-full-text: #523b6b;
+  --sa-status-full-border: rgba(104, 37, 119, 0.24);
+
+  /* Trophy & Arcade Semantic Accents */
+  --sa-trophy-bg: #fef3c7;
+  --sa-trophy-text: #92400e;
+  --sa-trophy-border: rgba(146, 64, 14, 0.32);
+
+  --sa-arcade-pac-bg: #fef3c7;
+  --sa-arcade-pac-bg-hover: #fde68a;
+  --sa-arcade-pac-text: #78350f;
+  --sa-arcade-pac-border: rgba(146, 64, 14, 0.36);
+
+  --sa-arcade-px-bg: #efe7fa;
+  --sa-arcade-px-bg-hover: #e2d1f9;
+  --sa-arcade-px-text: #4c1d95;
+  --sa-arcade-px-border: rgba(104, 37, 119, 0.36);
+
+  /* Emblem Orb, Avatar Frames & Overlays */
+  --sa-orb-bg: #ffffff;
+  --sa-orb-border: #682577;
+  --sa-orb-ring-1: #9b5cff;
+  --sa-orb-ring-2: #682577;
+  --sa-avatar-bg: #efe7fa;
+
+  --sa-modal-backdrop: rgba(30, 14, 47, 0.56);
+  --sa-toast-bg: #1e0e2f;
+  --sa-toast-text: #ffffff;
+  --sa-toast-border: #9b5cff;
+
+  /* Focus, Gradients & Shadows */
+  --sa-focus-ring: #682577;
+  --sa-selection-bg: #6d28d9;
+  --sa-selection-text: #ffffff;
+  --sa-dot-idle: rgba(104, 37, 119, 0.24);
+  --sa-dot-active: #6d28d9;
+
+  --sa-brand-apex-gradient: linear-gradient(135deg, #1e0e2f 0%, #682577 52%, #9b5cff 100%);
+  --sa-progress-gradient: linear-gradient(90deg, #682577 0%, #9b5cff 100%);
+  --sa-games-banner-bg: linear-gradient(
+    135deg,
+    rgba(155, 92, 255, 0.14) 0%,
+    #f7f3fc 55%,
+    rgba(201, 167, 255, 0.28) 100%
+  );
+  --sa-games-banner-border: rgba(104, 37, 119, 0.36);
+  --sa-ambient-glow-1: rgba(155, 92, 255, 0.1);
+  --sa-ambient-glow-2: rgba(201, 167, 255, 0.16);
+  --sa-shadow-card: 0 12px 28px -12px rgba(30, 14, 47, 0.12);
+  --sa-shadow-hover: 0 18px 38px -10px rgba(104, 37, 119, 0.2);
+  --sa-shadow-orb: 0 16px 42px rgba(104, 37, 119, 0.22);
+}

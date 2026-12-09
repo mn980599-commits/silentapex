@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>SilentApex Admin — لوحة التحكم المباشرة</title>
+  <link rel="icon" type="image/webp" href="./assets/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("sa_theme");
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/admin.css" />
+</head>
+<body>
+  <div class="admin-ambient" aria-hidden="true"></div>
+
+  <div class="admin-shell">
+    <!-- STICKY ADMIN HEADER -->
+    <header class="admin-header">
+      <div class="admin-container admin-header-inner">
+        <div class="admin-brand">
+          <span class="admin-logo-ring">
+            <img src="./assets/logo.webp" alt="SilentApex Logo" width="34" height="34" />
+          </span>
+          <div class="admin-brand-text">
+            <span class="admin-brand-title" dir="ltr">
+              <span class="admin-brand-silent">Silent</span><span class="admin-brand-apex">Apex</span>
+            </span>
+            <span class="admin-brand-sub">لوحة التحكم المباشرة</span>
+          </div>
+        </div>
+
+        <div class="admin-header-actions">
+          <button
+            id="admin-theme-toggle"
+            type="button"
+            class="icon-btn"
+            aria-label="تبديل المظهر الليلي والنهاري"
+            title="تبديل المظهر الليلي والنهاري"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+
+          <a
+            href="./index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-btn"
+            aria-label="فتح الموقع الرئيسي"
+            title="فتح الموقع الرئيسي"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+            <span class="hide-xs">عرض الموقع</span>
+          </a>
+
+          <button
+            id="header-logout-btn"
+            type="button"
+            class="icon-btn"
+            aria-label="تسجيل الخروج ومسح التوكن"
+            title="تسجيل الخروج ومسح التوكن"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span class="hide-xs">خروج</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-container admin-main">
+      <!-- SCREEN 1: GITHUB CONTENTS API CONNECTION FORM -->
+      <section id="connect-screen" class="admin-card connect-screen" aria-labelledby="connect-title">
+        <span class="admin-kicker">GITHUB CONTENTS API • ZERO-BACKEND PUBLISH</span>
+        <h1 id="connect-title" class="admin-title">إعدادات الاتصال المباشر بمستودع GitHub</h1>
+        <p class="admin-subtitle" style="margin-bottom: 16px;">
+          عدّل نصوص وروابط وألعاب وإنجازات وأخبار نادي SilentApex مباشرة من متصفحك، ثم انشر التعديلات على GitHub Pages بضغطة زر.
+        </p>
+
+        <div class="security-note" style="margin-bottom: 18px;">
+          🔒 الأمان أولاً: يُحفظ رمز الوصول (Fine-Grained Personal Access Token) حصرياً في <code>localStorage</code> على جهازك فقط، ولا يُكتب أبداً داخل ملفات المشروع. يُنصح بمنحه صلاحية <strong>Contents: Read and write</strong> لهذا المستودع فقط.
+        </div>
+
+        <form id="github-connect-form" class="form-grid" autocomplete="off">
+          <div class="field">
+            <label for="gh-owner" class="field-label">اسم مستخدم GitHub (owner)</label>
+            <input
+              id="gh-owner"
+              name="owner"
+              type="text"
+              dir="ltr"
+              class="field-input"
+              placeholder="مثال: silentapex-sy"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="gh-repo" class="field-label">اسم المستودع (repo)</label>
+            <input
+              id="gh-repo"
+              name="repo"
+              type="text"
+              dir="ltr"
+              class="field-input"
+              placeholder="مثال: silentapex-web"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="gh-branch" class="field-label">الفرع (branch)</label>
+            <input
+              id="gh-branch"
+              name="branch"
+              type="text"
+              dir="ltr"
+              class="field-input"
+              value="main"
+              placeholder="main"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="gh-token" class="field-label">رمز الوصول (Fine-Grained PAT)</label>
+            <div class="token-row">
+              <input
+                id="gh-token"
+                name="token"
+                type="password"
+                dir="ltr"
+                class="field-input"
+                placeholder="github_pat_..."
+                autocomplete="new-password"
+                required
+              />
+              <button
+                id="toggle-token-visibility"
+                type="button"
+                class="icon-btn"
+                aria-label="إظهار أو إخفاء التوكن"
+                title="إظهار أو إخفاء التوكن"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <span class="field-hint">صلاحية مطلوبة: Contents (Read and write) فقط.</span>
+          </div>
+
+          <div class="field field--full">
+            <div id="connect-error-box" class="publish-banner publish-banner--error" hidden></div>
+          </div>
+
+          <div class="field field--full connect-actions">
+            <button id="connect-github-btn" type="submit" class="btn btn-primary btn-full-xs">
+              اتصال وجلب بيانات الموقع من GitHub
+            </button>
+
+            <button id="load-local-btn" type="button" class="btn btn-secondary btn-full-xs">
+              فتح البيانات المحلية للمعاينة / النسخ الاحتياطي
+            </button>
+
+            <button id="clear-token-btn" type="button" class="btn btn-warn btn-full-xs">
+              تسجيل الخروج ومسح التوكن
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SCREEN 2: VISUAL CONTENT EDITOR -->
+      <section id="editor-shell" class="editor-shell" hidden>
+        <!-- Connection Status & Publish Toolbar -->
+        <div class="admin-card connection-bar">
+          <div>
+            <div class="connection-meta">
+              <span id="connection-status-pill" class="status-pill">متصل</span>
+              <span id="dirty-indicator-pill" class="status-pill status-pill--local" hidden>تعديلات غير منشورة</span>
+            </div>
+            <p id="connection-repo-label" class="admin-subtitle" style="margin-top: 6px;" dir="ltr"></p>
+          </div>
+
+          <div class="publish-actions">
+            <button id="publish-btn" type="button" class="btn btn-primary btn-full-xs">
+              حفظ ونشر على الموقع
+            </button>
+            <button id="download-backup-btn" type="button" class="btn btn-secondary btn-sm btn-full-xs">
+              تحميل JSON احتياطي
+            </button>
+            <button id="copy-backup-btn" type="button" class="btn btn-secondary btn-sm btn-full-xs">
+              نسخ JSON احتياطي
+            </button>
+            <button id="edit-connection-btn" type="button" class="btn btn-secondary btn-sm btn-full-xs">
+              إعدادات GitHub
+            </button>
+            <button id="logout-clear-token-btn" type="button" class="btn btn-warn btn-sm btn-full-xs">
+              تسجيل الخروج ومسح التوكن
+            </button>
+          </div>
+        </div>
+
+        <!-- Publish Feedback Banner -->
+        <div id="publish-banner" class="publish-banner" role="status" aria-live="polite" hidden></div>
+
+        <!-- Touch-Friendly Editor Tabs -->
+        <div class="tabs-bar" role="tablist" aria-label="أقسام تعديل الموقع">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="hero">
+            الرئيسية وروابط الاستمارات
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="games">
+            التشكيلات والألعاب
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="officials">
+            الإدارة والمسؤولون
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="content">
+            الإنجازات والأخبار
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="contact">
+            قنوات التواصل
+          </button>
+        </div>
+
+        <!-- TAB 1: HERO & FORM LINKS -->
+        <section id="panel-hero" class="admin-card tab-panel" role="tabpanel" data-panel="hero"></section>
+
+        <!-- TAB 2: GAMES & ROSTERS -->
+        <section id="panel-games" class="admin-card tab-panel" role="tabpanel" data-panel="games" hidden></section>
+
+        <!-- TAB 3: LEADERSHIP & OFFICIALS -->
+        <section id="panel-officials" class="admin-card tab-panel" role="tabpanel" data-panel="officials" hidden></section>
+
+        <!-- TAB 4: ACHIEVEMENTS & NEWS -->
+        <section id="panel-content" class="admin-card tab-panel" role="tabpanel" data-panel="content" hidden></section>
+
+        <!-- TAB 5: CONTACT CHANNELS -->
+        <section id="panel-contact" class="admin-card tab-panel" role="tabpanel" data-panel="contact" hidden></section>
+      </section>
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="admin-toast" class="admin-toast" role="status" aria-live="polite" hidden>
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="admin-toast-text"></span>
+  </div>
+
+  <script src="./data/club-data-fallback.js" defer></script>
+  <script src="./js/admin.js" defer></script>
+</body>
+</html>

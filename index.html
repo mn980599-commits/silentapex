@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SilentApex — نادي سوري للرياضات الإلكترونية</title>
+  <link rel="icon" type="image/webp" href="./assets/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("sa_theme");
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+        var lang = localStorage.getItem("sa_lang");
+        if (lang === "en" || lang === "ar") {
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient Background & Optional Subtle Ember Canvas -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <canvas id="ember-canvas" aria-hidden="true"></canvas>
+
+  <div class="site-shell">
+    <!-- STICKY RESPONSIVE HEADER -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#hero-banner" class="brand-link" aria-label="SilentApex Home">
+          <span class="brand-logo-wrap">
+            <img src="./assets/logo.webp" alt="SilentApex Logo" width="40" height="40" />
+          </span>
+          <span class="brand-text">
+            <span class="brand-wordmark" dir="ltr">
+              <span class="brand-silent">Silent</span><span class="brand-apex">Apex</span>
+            </span>
+            <span class="brand-sub" data-i18n="brandSub">نادي سوري للرياضات الإلكترونية</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <a href="#hero-banner" class="nav-link is-active" data-nav="hero-banner" data-i18n="navHome">الرئيسية</a>
+          <a href="#games-roster-section" class="nav-link" data-nav="games-roster-section" data-i18n="navGames">الألعاب</a>
+          <a href="#about-hub-section" class="nav-link" data-nav="about-hub-section" data-i18n="navAbout">من نحن</a>
+          <a href="#teams-roster-section" class="nav-link" data-nav="teams-roster-section" data-i18n="navLeaders">الإدارة</a>
+          <a href="#trophies-arena-section" class="nav-link" data-nav="trophies-arena-section" data-i18n="navTrophies">الإنجازات</a>
+          <a href="#arcade-hub-section" class="nav-link" data-nav="arcade-hub-section" data-i18n="navArcade">الأركيد</a>
+          <a href="#news-media-section" class="nav-link" data-nav="news-media-section" data-i18n="navNews">الأخبار</a>
+          <a href="#contact-hq-section" class="nav-link" data-nav="contact-hq-section" data-i18n="navContact">التواصل</a>
+        </nav>
+
+        <!-- Accessible 44x44 Header Controls (Zero transform: scale) -->
+        <div class="header-controls">
+          <button
+            id="theme-toggle"
+            type="button"
+            class="header-icon-btn"
+            aria-label="تبديل المظهر الليلي والنهاري"
+            title="تبديل المظهر الليلي والنهاري"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+
+          <button
+            id="lang-toggle"
+            type="button"
+            class="header-icon-btn"
+            aria-label="التبديل إلى الإنجليزية"
+            title="AR / EN"
+          >
+            <span id="lang-toggle-text" class="lang-btn-label">EN</span>
+          </button>
+
+          <button
+            id="sfx-toggle"
+            type="button"
+            class="header-icon-btn"
+            aria-label="الصوت مفعّل — اضغط للكتم"
+            aria-pressed="true"
+            title="SFX"
+          >
+            <svg class="icon-sfx-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg class="icon-sfx-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            class="header-icon-btn mobile-menu-btn"
+            aria-label="فتح أو إغلاق القائمة"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
+        <nav class="container mobile-nav-grid" aria-label="Mobile Navigation">
+          <a href="#hero-banner" class="nav-link is-active" data-nav="hero-banner" data-i18n="navHome">الرئيسية</a>
+          <a href="#games-roster-section" class="nav-link" data-nav="games-roster-section" data-i18n="navGames">الألعاب</a>
+          <a href="#about-hub-section" class="nav-link" data-nav="about-hub-section" data-i18n="navAbout">من نحن</a>
+          <a href="#teams-roster-section" class="nav-link" data-nav="teams-roster-section" data-i18n="navLeaders">الإدارة</a>
+          <a href="#trophies-arena-section" class="nav-link" data-nav="trophies-arena-section" data-i18n="navTrophies">الإنجازات</a>
+          <a href="#arcade-hub-section" class="nav-link" data-nav="arcade-hub-section" data-i18n="navArcade">الأركيد</a>
+          <a href="#news-media-section" class="nav-link" data-nav="news-media-section" data-i18n="navNews">الأخبار</a>
+          <a href="#contact-hq-section" class="nav-link" data-nav="contact-hq-section" data-i18n="navContact">التواصل</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT (OPENS DIRECTLY ON HERO SECTION) -->
+    <main class="container main-content">
+      <!-- HERO SECTION -->
+      <section id="hero-banner" class="hero-grid section-anchor">
+        <div class="hero-copy">
+          <div>
+            <span class="sa-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="heroKicker">SYRIAN ESPORTS &amp; GAMING CLUB • نادي سوري للرياضات الإلكترونية</span>
+            </span>
+          </div>
+
+          <h1 class="hero-brand-heading" dir="ltr">
+            <span class="brand-silent">Silent</span><span class="brand-apex">Apex</span>
+          </h1>
+
+          <h2 class="hero-headline" data-i18n="heroHeadline">أكثر من مجرد نادٍ — نحو القمة معاً</h2>
+
+          <p class="hero-desc" data-i18n="heroDesc">
+            نحن مجتمع ونادٍ سوري للرياضات الإلكترونية يجمع نخبة اللاعبين، المبدعين، وصنّاع المحتوى السوريين تحت راية SilentApex.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              id="join-player-btn"
+              data-link="playerFormUrl"
+              href="https://forms.gle/FY7pJq7g44p5SZ938"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-block-mobile"
+            >
+              <span data-i18n="joinPlayerBtn">انضم كلاعب</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              id="join-creator-btn"
+              data-link="creatorFormUrl"
+              href="https://forms.gle/UqzBAFjZDWND87k86"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-block-mobile"
+            >
+              <span data-i18n="joinCreatorBtn">انضم كصانع محتوى</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a href="#teams-roster-section" class="btn btn-secondary btn-pill btn-block-mobile">
+              <span data-i18n="heroOfficialsBtn">إدارة النادي</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-orb-col">
+          <div class="phoenix-orb-frame">
+            <svg class="orb-ring orb-ring--outer" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+              <circle cx="160" cy="160" r="154" stroke-width="2" stroke-dasharray="28 16 8 16" />
+            </svg>
+            <svg class="orb-ring orb-ring--inner" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+              <circle cx="150" cy="150" r="144" stroke-width="1.5" stroke-dasharray="10 14" />
+            </svg>
+            <div class="phoenix-orb-core">
+              <img src="./assets/logo.webp" alt="SilentApex Phoenix Emblem" width="200" height="200" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CORE CLUB PILLARS -->
+      <section aria-label="Core Club Pillars" class="pillars-grid">
+        <article class="sa-card sa-card--interactive pillar-card">
+          <div>
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="4" />
+                <path d="M6 12h4M8 10v4" />
+                <circle cx="15" cy="11" r="1" fill="currentColor" />
+                <circle cx="18" cy="13" r="1" fill="currentColor" />
+              </svg>
+            </div>
+            <h3 class="card-title" data-i18n="pillar1Title">الألعاب والتشكيلات الرسمية</h3>
+            <p class="card-desc" data-i18n="pillar1Desc"></p>
+          </div>
+          <div>
+            <a href="#games-roster-section" class="btn btn-secondary btn-pill btn-sm" data-i18n="pillar1Btn">استعراض الألعاب</a>
+          </div>
+        </article>
+
+        <article class="sa-card sa-card--interactive pillar-card">
+          <div>
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z" />
+              </svg>
+            </div>
+            <h3 class="card-title" data-i18n="pillar2Title">الإنجازات والبطولات</h3>
+            <p class="card-desc" data-i18n="pillar2Desc"></p>
+          </div>
+          <div>
+            <a href="#trophies-arena-section" class="btn btn-secondary btn-pill btn-sm" data-i18n="pillar2Btn">سجل الإنجازات</a>
+          </div>
+        </article>
+
+        <article class="sa-card sa-card--interactive pillar-card">
+          <div>
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+              </svg>
+            </div>
+            <h3 class="card-title" data-i18n="pillar3Title">المسؤولون في النادي</h3>
+            <p class="card-desc" data-i18n="pillar3Desc"></p>
+          </div>
+          <div>
+            <a href="#teams-roster-section" class="btn btn-secondary btn-pill btn-sm" data-i18n="pillar3Btn">إدارة النادي</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- INTERACTIVE SHOWCASE CAROUSEL -->
+      <section id="dynamic-showcase-section" class="sa-card showcase-card section-anchor" aria-label="Club Highlights">
+        <div class="showcase-top">
+          <div class="carousel-meta">
+            <div id="carousel-dots" class="carousel-dots"></div>
+          </div>
+          <span id="carousel-counter" class="sa-badge tabular-nums" dir="ltr">1 / 3</span>
+        </div>
+
+        <div id="carousel-viewport" class="carousel-viewport" aria-live="polite"></div>
+
+        <div class="showcase-footer">
+          <p class="carousel-hint" data-i18n="carouselHint"></p>
+          <div class="carousel-controls">
+            <button id="prev-slide-btn" type="button" class="btn btn-secondary btn-sm">
+              <span aria-hidden="true">❮</span>
+              <span data-i18n="prevSlide">السابق</span>
+            </button>
+            <button id="next-slide-btn" type="button" class="btn btn-primary btn-sm">
+              <span data-i18n="nextSlide">التالي</span>
+              <span aria-hidden="true">❯</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- UNIFIED ESPORTS GAMES BANNER SECTION -->
+      <section id="games-roster-section" class="section-anchor">
+        <div id="games-banner-card" class="games-banner-card">
+          <div class="games-banner-head">
+            <div class="games-banner-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="4" />
+                <path d="M6 12h4M8 10v4" />
+                <circle cx="15" cy="11" r="1" fill="currentColor" />
+                <circle cx="18" cy="13" r="1" fill="currentColor" />
+              </svg>
+            </div>
+            <div>
+              <span class="sa-kicker" data-i18n="gamesTag"></span>
+              <h2 id="games-banner-title" class="games-banner-title">متواجد جميع ألعاب الـ Esports</h2>
+            </div>
+          </div>
+
+          <p id="games-banner-desc" class="games-banner-desc">
+            يضم نادي SilentApex كافة الألعاب التنافسية بمختلف المنصات (PC، موبايل، وكونسول) للذكور والإناث، مع فرق جاهزة للمنافسة في البطولات المحلية والعالمية.
+          </p>
+
+          <div class="games-banner-actions">
+            <a
+              data-link="playerFormUrl"
+              href="https://forms.gle/FY7pJq7g44p5SZ938"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-block-mobile"
+            >
+              <span data-i18n="joinPlayerBtn">انضم كلاعب</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              data-link="creatorFormUrl"
+              href="https://forms.gle/UqzBAFjZDWND87k86"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary btn-block-mobile"
+            >
+              <span data-i18n="joinCreatorBtn">انضم كصانع محتوى</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <div id="optional-games-grid" class="optional-games-grid" hidden></div>
+      </section>
+
+      <!-- ABOUT & STATS SECTION -->
+      <section id="about-hub-section" class="section-anchor">
+        <div class="stats-grid">
+          <div class="sa-card stat-card">
+            <span class="sa-kicker" data-i18n="stat1Tag"></span>
+            <p class="stat-val" data-i18n="stat1Val"></p>
+            <span class="stat-sub" data-i18n="stat1Sub"></span>
+          </div>
+          <div class="sa-card stat-card">
+            <span class="sa-kicker" data-i18n="stat2Tag"></span>
+            <p class="stat-val" data-i18n="stat2Val"></p>
+            <span class="stat-sub" data-i18n="stat2Sub"></span>
+          </div>
+          <div class="sa-card stat-card">
+            <span class="sa-kicker" data-i18n="stat3Tag"></span>
+            <p class="stat-val" data-i18n="stat3Val"></p>
+            <span class="stat-sub" data-i18n="stat3Sub"></span>
+          </div>
+          <div class="sa-card stat-card">
+            <span class="sa-kicker" data-i18n="stat4Tag"></span>
+            <p class="stat-val" data-i18n="stat4Val"></p>
+            <span class="stat-sub" data-i18n="stat4Sub"></span>
+          </div>
+        </div>
+
+        <div class="sa-card about-panel">
+          <div class="about-grid">
+            <div class="about-copy">
+              <div>
+                <span class="sa-badge" data-i18n="aboutTag"></span>
+              </div>
+              <h2 class="section-title" data-i18n="aboutHeading"></h2>
+              <p class="card-desc" data-i18n="aboutP1"></p>
+              <p class="card-desc" data-i18n="aboutP2"></p>
+
+              <div class="about-highlights">
+                <div class="sa-subbox about-box">
+                  <h3 data-i18n="aboutBox1Title"></h3>
+                  <p data-i18n="aboutBox1Desc"></p>
+                </div>
+                <div class="sa-subbox about-box">
+                  <h3 data-i18n="aboutBox2Title"></h3>
+                  <p data-i18n="aboutBox2Desc"></p>
+                </div>
+                <div class="sa-subbox about-box">
+                  <h3 data-i18n="aboutBox3Title"></h3>
+                  <p data-i18n="aboutBox3Desc"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sa-subbox about-emblem-box">
+              <div class="about-emblem-ring">
+                <img src="./assets/logo.webp" alt="SilentApex Emblem" width="104" height="104" />
+              </div>
+              <h3 class="font-display card-title" style="margin: 0;" dir="ltr">SILENTAPEX SYRIA</h3>
+              <p class="card-desc" data-i18n="aboutEmblemCaption"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLUB LEADERSHIP & OFFICIALS -->
+      <section id="teams-roster-section" class="section-anchor">
+        <div class="section-header">
+          <span class="sa-kicker" data-i18n="leadersTag"></span>
+          <h2 class="section-title" data-i18n="leadersHeading"></h2>
+          <p class="section-subtitle" data-i18n="leadersSub"></p>
+        </div>
+
+        <div id="officials-grid" class="officials-grid"></div>
+      </section>
+
+      <!-- OFFICIAL ACHIEVEMENTS & TROPHIES -->
+      <section id="trophies-arena-section" class="section-anchor">
+        <div class="section-header">
+          <span class="sa-kicker" data-i18n="trophiesTag"></span>
+          <h2 class="section-title" data-i18n="trophiesHeading"></h2>
+          <p class="section-subtitle" data-i18n="trophiesSub"></p>
+        </div>
+
+        <div id="achievements-grid" class="achievements-grid"></div>
+      </section>
+
+      <!-- SILENTAPEX ARCADE HALL (STAGE 3 READY CONTAINER) -->
+      <section id="arcade-hub-section" class="sa-card arcade-card section-anchor">
+        <div class="section-header" style="margin-bottom: 0;">
+          <span class="sa-kicker" data-i18n="arcadeTag"></span>
+          <h2 class="section-title" data-i18n="arcadeHeading">صالة أركيد SilentApex</h2>
+          <p class="section-subtitle" data-i18n="arcadeDesc"></p>
+        </div>
+
+        <div class="arcade-actions">
+          <button id="play-pacman-btn" type="button" class="btn btn-arcade-pacman btn-block-mobile" data-arcade-action="pacman">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 7.07 17.07L12 12l7.07-7.07A9.96 9.96 0 0 0 12 2zm1.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z" />
+            </svg>
+            <span data-i18n="playPacman">Play Pac-Man</span>
+          </button>
+
+          <button id="play-phoenix-btn" type="button" class="btn btn-arcade-phoenix btn-block-mobile" data-arcade-action="phoenix">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+              <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+            </svg>
+            <span data-i18n="playPhoenix">Phoenix Shooter</span>
+          </button>
+
+          <button id="open-leaderboard-btn" type="button" class="btn btn-secondary btn-block-mobile" data-arcade-action="leaderboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z" />
+            </svg>
+            <span data-i18n="leaderboardBtn">الترتيب</span>
+          </button>
+        </div>
+
+        <!-- Stage 3 Mount Containers -->
+        <div id="arcade-stage-mount" class="arcade-mount" aria-live="polite"></div>
+        <div id="arcade-modal-mount" class="arcade-mount"></div>
+      </section>
+
+      <!-- NEWS & ANNOUNCEMENTS -->
+      <section id="news-media-section" class="section-anchor">
+        <div class="section-header">
+          <span class="sa-kicker" data-i18n="newsTag"></span>
+          <h2 class="section-title" data-i18n="newsHeading"></h2>
+        </div>
+
+        <div id="news-articles-grid" class="news-grid"></div>
+      </section>
+
+      <!-- OFFICIAL CONTACT HQ -->
+      <section id="contact-hq-section" class="section-anchor">
+        <div class="sa-card contact-card">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="sa-kicker" data-i18n="contactTag"></span>
+            <h2 class="section-title" data-i18n="contactHeading"></h2>
+            <p class="section-subtitle" data-i18n="contactDesc"></p>
+          </div>
+
+          <div class="sa-subbox email-box">
+            <div>
+              <span class="sa-kicker" style="margin-bottom: 4px;" data-i18n="emailLabel"></span>
+              <a id="official-email-link" href="mailto:silentapexteam@gmail.com" class="email-link" dir="ltr">
+                silentapexteam@gmail.com
+              </a>
+            </div>
+            <button id="copy-email-btn" type="button" class="btn btn-primary btn-sm btn-block-mobile" data-i18n="copyEmailBtn">
+              نسخ الإيميل
+            </button>
+          </div>
+
+          <div id="social-links-grid" class="social-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="footer-logo">
+            <img src="./assets/logo.webp" alt="SilentApex" width="24" height="24" />
+          </span>
+          <span class="font-display" style="color: var(--sa-accent-text);">SilentApex Esports</span>
+          <span data-i18n="footerTagline"></span>
+        </div>
+
+        <div class="footer-links">
+          <button id="back-to-top-btn" type="button" class="footer-action-btn" data-i18n="backToTop">أعلى الصفحة ↑</button>
+          <span aria-hidden="true">•</span>
+          <a id="footer-email-link" href="mailto:silentapexteam@gmail.com" style="color: var(--sa-text); text-decoration: underline;" dir="ltr">
+            silentapexteam@gmail.com
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- OFFICIAL DOSSIER MODAL -->
+  <div id="official-modal" class="sa-modal" role="dialog" aria-modal="true" aria-labelledby="official-modal-title" hidden>
+    <div class="sa-modal-dialog">
+      <button id="close-official-modal" type="button" class="modal-close-btn" aria-label="إغلاق">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div id="official-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- NEWS READER MODAL -->
+  <div id="news-reader-modal" class="sa-modal" role="dialog" aria-modal="true" aria-labelledby="news-modal-title" hidden>
+    <div class="sa-modal-dialog">
+      <button id="close-news-modal" type="button" class="modal-close-btn" aria-label="إغلاق">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div id="news-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden>
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script src="./data/club-data-fallback.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
